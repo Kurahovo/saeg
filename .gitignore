@@ -1,0 +1,9 @@
+android.jar
+apk/build/
+apk/out/
+*.apk
+saeg_run
+part.svg
+simv*.html
+ks.jks
+ks2.jks

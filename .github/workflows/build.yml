@@ -1,0 +1,35 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: compile core
+      run: |
+        g++ -std=c++17 -O2 saeg_run.cpp -o saeg_run
+        ./saeg_run sample4.nc 4 simv9.html 0.001
+    - name: prepare assets
+      run: |
+        mkdir -p app/assets app/build
+        cp simv9.html app/assets/sim.html
+        cp apk/AndroidManifest.xml app/
+    - name: build dex
+      run: |
+        PLAT=$(ls $ANDROID_HOME/platforms | sort -V | tail -1)
+        BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+        javac -classpath $ANDROID_HOME/platforms/$PLAT/android.jar -d app/build apk/src/com/saeg/sim/MainActivity.java
+        $BT/d8 app/build/com/saeg/sim/MainActivity.class --output app/build
+    - name: package + sign
+      run: |
+        PLAT=$(ls $ANDROID_HOME/platforms | sort -V | tail -1)
+        BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+        $BT/aapt2 link -I $ANDROID_HOME/platforms/$PLAT/android.jar --manifest app/AndroidManifest.xml -A app/assets -o app/build/base.apk
+        cd app/build && zip -u base.apk classes.dex && cd ../..
+        $BT/zipalign -f 4 app/build/base.apk app/build/aligned.apk
+        keytool -genkeypair -keystore ks.jks -alias saeg -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=SAEG"
+        $BT/apksigner sign --ks ks.jks --ks-pass pass:android --key-pass pass:android --out app/build/saeg.apk app/build/aligned.apk
+    - uses: actions/upload-artifact@v4
+      with:
+        name: saeg-apk
+        path: app/build/saeg.apk

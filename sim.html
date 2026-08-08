@@ -1,0 +1,54 @@
+<html><body style="margin:0;background:#151a22;overflow:hidden;touch-action:none">
+<canvas id="c"></canvas>
+<script>
+const cv=document.getElementById('c');
+cv.width=innerWidth;cv.height=innerHeight;
+const ctx=cv.getContext('2d');
+const off=document.createElement('canvas');
+off.width=cv.width;off.height=cv.height;
+const octx=off.getContext('2d');
+
+const R=7;
+const cx=cv.width/2, cy=cv.height/2;
+const L=150, Hh=70;
+
+let path=[];
+function line(x0,y0,x1,y1,n){for(let i=0;i<=n;i++)path.push([x0+(x1-x0)*i/n,y0+(y1-y0)*i/n]);}
+function arc(ax,ay,a0,a1,n,r){for(let i=0;i<=n;i++){let a=a0+(a1-a0)*i/n;path.push([ax+r*Math.cos(a),ay+r*Math.sin(a)]);}}
+line(cx-L/2,cy-Hh/2,cx+L/2,cy-Hh/2,40);
+arc(cx+L/2,cy,-Math.PI/2,Math.PI/2,30,Hh/2);
+line(cx+L/2,cy+Hh/2,cx-L/2,cy+Hh/2,40);
+arc(cx-L/2,cy,Math.PI/2,Math.PI*1.5,30,Hh/2);
+
+let idx=0, speed=2;
+octx.strokeStyle='#7f92ad';
+octx.lineWidth=R*2;
+octx.lineCap='round';
+octx.lineJoin='round';
+
+function step(){
+ for(let k=0;k<speed && idx<path.length-1;k++,idx++){
+  octx.beginPath();
+  octx.moveTo(path[idx][0],path[idx][1]);
+  octx.lineTo(path[idx+1][0],path[idx+1][1]);
+  octx.stroke();
+ }
+}
+function render(){
+ ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.fillStyle='#dfe3e8';
+ ctx.fillRect(cx-L/2-60,cy-Hh/2-60,L+120,Hh+120);
+ ctx.drawImage(off,0,0);
+ const p=path[idx];
+ ctx.beginPath();ctx.arc(p[0],p[1],R,0,7);
+ ctx.fillStyle='rgba(40,44,52,0.9)';ctx.fill();
+ ctx.strokeStyle='#000';ctx.stroke();
+ ctx.beginPath();ctx.arc(p[0],p[1],2,0,7);ctx.fillStyle='#fff';ctx.fill();
+}
+function frame(){
+ if(idx<path.length-1)step();
+ render();
+ requestAnimationFrame(frame);
+}
+frame();
+</script></body></html>

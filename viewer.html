@@ -1,0 +1,40 @@
+<html><body style="margin:0;background:#151a22;overflow:hidden">
+<canvas id="c"></canvas>
+<script>
+let tris=[],rot=0.7,drag=false,lx=0;
+fetch('mesh.json').then(r=>r.json()).then(d=>{tris=d.tris;draw();});
+function proj(p){
+ let x=p[0],y=p[1],z=p[2];
+ let xr=x*Math.cos(rot)-y*Math.sin(rot);
+ let yr=x*Math.sin(rot)+y*Math.cos(rot);
+ return [(xr-yr)*0.866,(xr+yr)*0.5 - z];
+}
+function draw(){
+ const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+ cv.width=innerWidth;cv.height=innerHeight;
+ ctx.clearRect(0,0,cv.width,cv.height);
+ let items=[],mnX=1e9,mxX=-1e9,mnY=1e9,mxY=-1e9;
+ for(const t of tris){
+  let pts=t.p.map(proj),d=0;
+  for(const p of t.p)d+=p[2];
+  for(const p of pts){mnX=Math.min(mnX,p[0]);mxX=Math.max(mxX,p[0]);
+   mnY=Math.min(mnY,p[1]);mxY=Math.max(mxY,p[1]);}
+  items.push({pts,depth:d/3,c:t.c});
+ }
+ let sc=Math.min(cv.width/(mxX-mnX+30),cv.height/(mxY-mnY+30));
+ let ox=cv.width/2-(mnX+mxX)/2*sc, oy=cv.height/2+(mnY+mxY)/2*sc;
+ items.sort((a,b)=>a.depth-b.depth);
+ for(const it of items){
+  ctx.beginPath();
+  ctx.moveTo(ox+it.pts[0][0]*sc, oy-it.pts[0][1]*sc);
+  ctx.lineTo(ox+it.pts[1][0]*sc, oy-it.pts[1][1]*sc);
+  ctx.lineTo(ox+it.pts[2][0]*sc, oy-it.pts[2][1]*sc);
+  ctx.closePath();
+  ctx.fillStyle=it.c;ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,0.15)';ctx.stroke();
+ }
+}
+addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;});
+addEventListener('pointermove',e=>{if(drag){rot+=(e.clientX-lx)*0.01;lx=e.clientX;draw();}});
+addEventListener('pointerup',()=>drag=false);
+</script></body></html>
