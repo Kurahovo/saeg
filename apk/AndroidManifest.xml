@@ -3,7 +3,7 @@
   package="com.saeg.sim" android:versionCode="1" android:versionName="0.1">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
   <application android:label="SAEG" android:hasCode="true">
-    <activity android:name=".MainActivity" android:label="SAEG"
+    <activity android:name=".MainActivity" android:exported="true" android:label="SAEG"
       android:configChanges="orientation|screenSize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
