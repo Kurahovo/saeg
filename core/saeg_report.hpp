@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 
 #include "saeg_depth_region.hpp"
 

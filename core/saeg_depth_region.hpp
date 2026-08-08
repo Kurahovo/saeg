@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 
 #include "saeg_region_manager.hpp"
 

@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 
 #include "saeg_svg_filled.hpp"
 
