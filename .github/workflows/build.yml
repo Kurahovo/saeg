@@ -9,7 +9,7 @@ jobs:
       run: |
         TC=$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin
         mkdir -p lib/arm64-v8a
-        $TC/aarch64-linux-android24-clang++ -O2 -shared -fPIC -o lib/arm64-v8a/libsaeggl.so native/saeggl.cpp -lGLESv3 -lEGL -llog
+        $TC/aarch64-linux-android24-clang++ -O2 -shared -fPIC -static-libstdc++ -o lib/arm64-v8a/libsaeggl.so native/saeggl.cpp -lGLESv3 -lEGL -llog
     - name: build dex
       run: |
         PLAT=$(ls $ANDROID_HOME/platforms | sort -V | tail -1)
