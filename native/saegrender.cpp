@@ -22,7 +22,7 @@ static void lookat(float*m,float ex,float ey,float ez,float tx,float ty,float tz
  m[2]=zx;m[6]=zy;m[10]=zz;m[14]=-(zx*ex+zy*ey+zz*ez);
  m[3]=0;m[7]=0;m[11]=0;m[15]=1;
 }
-static void mul(float*r,float a,float b){
+static void mul(float*r,float*a,float*b){
  float t[16];
  for(int c=0;c<4;c++)for(int r_=0;r_<4;r_++){
   float s=0;for(int k=0;k<4;k++)s+=a[k*4+r_]*b[c*4+k];
