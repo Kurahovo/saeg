@@ -9,7 +9,7 @@ static float cx,cy,cz,dist,aspect=1,rot=0.7f,tilt=0.5f;
 static void persp(float*m,float fovy,float asp,float n,float f){
  for(int i=0;i<16;i++)m[i]=0;
  float t=1.0f/tanf(fovy*0.5f);
- m[0]=t/asp;m[5]=t;m[10]=(f+n)/(n-f);m[11]=-1;m[12]=2*f*n/(n-f);
+ m[0]=t/asp;m[5]=t;m[10]=(f+n)/(n-f);m[11]=-1;m[14]=2*f*n/(n-f);
 }
 static void lookat(float*m,float ex,float ey,float ez,float tx,float ty,float tz){
  float zx=ex-tx,zy=ey-ty,zz=ez-tz;
