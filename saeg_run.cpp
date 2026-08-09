@@ -43,6 +43,7 @@ int main(int argc, char** argv) {
 
     std::vector<ToolMove> moves;
     parse_gcode(gin, s, radius, tol, &moves);
+    for(auto&m:moves)m.f=std::min(m.f,10000.0);
 
     double t1 = std::chrono::duration<double, std::milli>(
         std::chrono::steady_clock::now().time_since_epoch()).count();
