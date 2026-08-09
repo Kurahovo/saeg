@@ -7,3 +7,9 @@ part.svg
 simv*.html
 ks.jks
 ks2.jks
+apk/assets/
+apk/build/
+lib/
+build/
+saeg_run
+simv*.html
